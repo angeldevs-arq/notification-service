@@ -6,7 +6,6 @@ import org.hibernate.engine.jdbc.env.spi.JdbcEnvironment;
 
 import static io.github.encryptorcode.pluralize.Pluralize.pluralize;
 
-
 public class SnakeCasePhysicalNamingStrategy implements PhysicalNamingStrategy {
     @Override
     public Identifier toPhysicalCatalogName(Identifier identifier, JdbcEnvironment jdbcEnvironment) {
@@ -34,7 +33,8 @@ public class SnakeCasePhysicalNamingStrategy implements PhysicalNamingStrategy {
     }
 
     private Identifier toSnakeCase(final Identifier identifier) {
-        if (identifier == null) return null;
+        if (identifier == null)
+            return null;
 
         final String regex = "([a-z])([A-Z])";
         final String replacement = "$1_$2";
